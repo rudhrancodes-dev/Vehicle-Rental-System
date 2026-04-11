@@ -1,60 +1,127 @@
-To help you post this Vehicle Rental System to GitHub, here is a professional README.md that highlights your Java skills and the project's architecture.
+# Vehicle Rental System
 
-Vehicle Rental System (Java)
-A console-based application designed to manage vehicle inventory and streamline the rental process for customers. This project demonstrates core Object-Oriented Programming (OOP) principles, efficient state management, and the use of Java's utility libraries.
+A console-based Java application for managing vehicle inventory and handling rental operations through separate admin and customer workflows.
 
-## Project Overview
-The Vehicle Rental System provides a dual-interface environment where an administrator manages the fleet and customers can browse and rent vehicles. The system ensures data integrity by tracking vehicle availability in real-time and generating unique transaction records.
+This project demonstrates object-oriented design, file-based persistence, and simple business workflow management in a command-line environment.
+
+## Overview
+
+The system is built around two primary usage flows:
+
+- **Admin operations** for adding vehicles, viewing inventory, and updating availability
+- **Customer operations** for renting vehicles and starting the return workflow
+
+Vehicle and rental records are persisted to local text files, making the project a straightforward example of Java application structure without relying on external databases or frameworks.
 
 ## Key Features
-Dual-User Roles: Separate logic flows for Admin and Customer panels.
 
-Inventory Management: Full CRUD-like capabilities for adding, viewing, and updating vehicle status.
-
-Automated Rental Logic: Calculates total costs based on daily rates and duration.
-
-Unique Transaction Tracking: Utilizes java.util.UUID to generate distinct rental IDs for every transaction.
-
-Availability Guardrails: Prevents double-booking by automatically toggling vehicle status upon rental.
-
-## Technical Architecture
-The project is built with a focus on Separation of Concerns, utilizing specific manager classes to handle business logic:
-
-Vehicle Class: Defines the data structure for vehicle entities (ID, Brand, Model, Rent, etc.).
-
-VehicleManager: Handles the storage and retrieval of the vehicle fleet.
-
-RentalManager: Manages the creation and tracking of rental agreements.
-
-Main Class: Orchestrates the user interface and input handling via Scanner.
+- Separate admin and customer menu flows
+- Vehicle inventory management
+- Availability tracking for rental guardrails
+- Rental creation with generated unique IDs
+- File-based storage for vehicles and rentals
+- Console-driven interaction using `Scanner`
 
 ## Tech Stack
-Language: Java 8+
 
-Libraries:
+| Layer | Technology |
+|---|---|
+| Language | Java |
+| Runtime Style | Console application |
+| Persistence | Text-file storage |
+| Core Utilities | `Scanner`, `UUID`, collections, file I/O |
 
-java.util.Scanner: For user input processing.
+## Project Structure
 
-java.util.UUID: For unique ID generation.
+```text
+Vehicle-Rental-System/
+├── VRS/
+│   ├── Main.java             # Entry point and menu handling
+│   ├── Vehicle.java          # Vehicle entity
+│   ├── Customer.java         # Customer model
+│   ├── Rental.java           # Rental entity
+│   ├── VehicleManager.java   # Vehicle persistence and updates
+│   ├── RentalManager.java    # Rental persistence
+│   └── data/
+│       ├── vehicles.txt      # Vehicle records
+│       └── rentals.txt       # Rental records
+└── README.md
+```
 
-java.util.List & ArrayList: For in-memory data storage.
+## How It Works
+
+### Admin Flow
+
+The admin flow currently supports:
+
+- adding a vehicle
+- viewing all vehicles
+- updating vehicle availability
+
+### Customer Flow
+
+The customer flow currently supports:
+
+- renting an available vehicle
+- creating a rental record with a generated UUID
+- marking the rented vehicle as unavailable
+
+The return flow is started in the menu structure but is not fully implemented yet.
+
+## Data Handling
+
+This project stores data in flat files:
+
+- `data/vehicles.txt`
+- `data/rentals.txt`
+
+Each manager class reads and writes those files to persist state between runs.
 
 ## Getting Started
-Prerequisites
-Java Development Kit (JDK) installed on your machine.
 
-A terminal or IDE (IntelliJ, Eclipse, or VS Code).
+### 1. Clone the repository
 
-Installation & Execution
-Clone the repository:
+```bash
+git clone https://github.com/rudhrancodes-dev/Vehicle-Rental-System.git
+cd Vehicle-Rental-System/VRS
+```
 
-Bash
-git clone https://github.com/rudhrancodes-dev/Vehicle_Rental_System.git
-Compile the program:
+### 2. Compile the project
 
-Bash
-javac Main.java
-Run the application:
+```bash
+javac *.java
+```
 
-Bash
+### 3. Run the application
+
+```bash
 java Main
+```
+
+## Learning Value
+
+This project is useful for practicing:
+
+- Java class design
+- basic separation of concerns
+- console-based user interaction
+- file handling and record persistence
+- simple business-logic workflows
+
+## Possible Improvements
+
+To take the project further, the next strong upgrades would be:
+
+- completing the vehicle return workflow
+- validating user input more safely
+- separating UI and business logic more clearly
+- replacing text files with a database-backed storage layer
+- adding authentication for admin actions
+
+## Repository Purpose
+
+This repository serves as a practical Java learning project and a clean example of a small management system built with core language features and no external frameworks.
+
+## Author
+
+Built by [Rudhran B](https://github.com/rudhrancodes-dev)
